@@ -1,0 +1,246 @@
+.verse-toolbar {
+  position: fixed;
+  z-index: 1000;
+  background: var(--parchment, #f9f3e8);
+  border: 2px solid var(--bronze, #cd7f32);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  padding: 8px;
+  animation: toolbarFadeIn 0.2s ease;
+  transform: translateX(-50%);
+}
+
+@keyframes toolbarFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.toolbar-buttons {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.toolbar-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.toolbar-btn:hover {
+  background: rgba(205, 127, 50, 0.15);
+  transform: scale(1.1);
+}
+
+.toolbar-btn.active {
+  background: rgba(205, 127, 50, 0.25);
+}
+
+.toolbar-btn.close-btn:hover {
+  background: rgba(139, 0, 0, 0.15);
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+}
+
+.note-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--burgundy, #8b0000);
+  color: white;
+  font-size: 0.65rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+/* Highlight Picker */
+.highlight-picker {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(205, 127, 50, 0.3);
+}
+
+.color-options {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
+.color-btn {
+  width: 24px;
+  height: 24px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.color-btn:hover {
+  transform: scale(1.2);
+}
+
+.color-btn.selected {
+  border-color: var(--ravenclaw-blue, #0e1a40);
+  box-shadow: 0 0 0 2px rgba(14, 26, 64, 0.3);
+}
+
+.remove-highlight-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px dashed var(--bronze, #cd7f32);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  color: var(--bronze, #cd7f32);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.remove-highlight-btn:hover {
+  background: rgba(139, 0, 0, 0.1);
+  border-color: var(--burgundy, #8b0000);
+  color: var(--burgundy, #8b0000);
+}
+
+/* Note Input */
+.note-input-container {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(205, 127, 50, 0.3);
+  min-width: 250px;
+}
+
+.note-textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--bronze, #cd7f32);
+  border-radius: 8px;
+  font-family: 'Garamond', serif;
+  font-size: 0.95rem;
+  resize: vertical;
+  background: white;
+  color: var(--ink-black, #1a1410);
+}
+
+.note-textarea:focus {
+  outline: none;
+  border-color: var(--ravenclaw-blue, #0e1a40);
+  box-shadow: 0 0 0 2px rgba(14, 26, 64, 0.1);
+}
+
+.note-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.save-note-btn {
+  padding: 6px 16px;
+  background: linear-gradient(135deg, var(--bronze, #cd7f32), var(--dark-bronze, #a56329));
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Garamond', serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.save-note-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(205, 127, 50, 0.4);
+}
+
+/* Existing Notes */
+.existing-notes {
+  margin-top: 12px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.note-item {
+  background: rgba(205, 127, 50, 0.1);
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  border-left: 3px solid var(--bronze, #cd7f32);
+}
+
+.note-content {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  color: var(--ink-black, #1a1410);
+  line-height: 1.4;
+}
+
+.note-date {
+  font-size: 0.75rem;
+  color: var(--bronze, #cd7f32);
+  opacity: 0.8;
+}
+
+/* Dark mode support */
+:host-context(body.dark-mode) .verse-toolbar {
+  background: #1e2433;
+  border-color: var(--light-blue, #4a9eff);
+}
+
+:host-context(body.dark-mode) .toolbar-btn:hover {
+  background: rgba(74, 158, 255, 0.15);
+}
+
+:host-context(body.dark-mode) .toolbar-btn.active {
+  background: rgba(74, 158, 255, 0.25);
+}
+
+:host-context(body.dark-mode) .note-textarea {
+  background: #2a3142;
+  border-color: var(--light-blue, #4a9eff);
+  color: #f0ebe3;
+}
+
+:host-context(body.dark-mode) .note-item {
+  background: rgba(74, 158, 255, 0.1);
+  border-color: var(--light-blue, #4a9eff);
+}
+
+:host-context(body.dark-mode) .note-content {
+  color: #f0ebe3;
+}
+
+:host-context(body.dark-mode) .note-date {
+  color: var(--sky-blue, #87ceeb);
+}
+
+:host-context(body.dark-mode) .highlight-picker {
+  border-color: rgba(74, 158, 255, 0.3);
+}
+
+:host-context(body.dark-mode) .note-input-container {
+  border-color: rgba(74, 158, 255, 0.3);
+}

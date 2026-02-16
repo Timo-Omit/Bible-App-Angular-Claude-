@@ -1,0 +1,36 @@
+<div class="modal-backdrop" *ngIf="isVisible" (click)="onBackdropClick($event)">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h2 class="modal-title">Search Results</h2>
+      <button class="close-button" (click)="closeModal()" type="button">
+        ✕
+      </button>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-state">
+      <p>Searching the Sacred Scrolls...</p>
+    </div>
+
+    <!-- Empty Results -->
+    <div *ngIf="!isLoading && results.length === 0" class="empty-results">
+      <p>No verses found. Try a different search query.</p>
+    </div>
+
+    <!-- Results List -->
+    <div *ngIf="!isLoading && results.length > 0" class="results-container">
+      <p class="results-count">Found {{ results.length }} verse(s)</p>
+      <ul class="results-list">
+        <li
+          *ngFor="let result of results; trackBy: trackByChapterId"
+          class="result-item"
+          (click)="onResultClick(result)"
+        >
+          <div class="result-reference">{{ result.reference }}</div>
+          <div class="result-text" [innerHTML]="result.text"></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

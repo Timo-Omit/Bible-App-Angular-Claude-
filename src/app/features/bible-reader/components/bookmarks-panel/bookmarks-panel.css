@@ -1,0 +1,266 @@
+.bookmarks-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.bookmarks-panel {
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  background: var(--parchment, #f9f3e8);
+  border: 2px solid var(--bronze, #cd7f32);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(205, 127, 50, 0.25));
+  border-bottom: 1px solid var(--bronze, #cd7f32);
+}
+
+.panel-title {
+  margin: 0;
+  font-family: 'Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--ravenclaw-blue, #0e1a40);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel-title span {
+  color: var(--gold, #ffd700);
+}
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid var(--bronze, #cd7f32);
+  border-radius: 50%;
+  color: var(--bronze, #cd7f32);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: var(--bronze, #cd7f32);
+  color: white;
+}
+
+.panel-content {
+  padding: 20px;
+  max-height: calc(80vh - 80px);
+  overflow-y: auto;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  color: var(--bronze, #cd7f32);
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-family: 'Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--ink-black, #1a1410);
+  margin: 10px 0 5px;
+}
+
+.empty-hint {
+  font-size: 0.9rem !important;
+  color: #888 !important;
+  font-style: italic;
+}
+
+/* Bookmarks List */
+.bookmarks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bookmark-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(205, 127, 50, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bookmark-item:hover {
+  background: rgba(255, 215, 0, 0.15);
+  border-color: var(--gold, #ffd700);
+  transform: translateX(4px);
+}
+
+.bookmark-content {
+  flex: 1;
+}
+
+.bookmark-reference {
+  font-family: 'Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ravenclaw-blue, #0e1a40);
+  margin-bottom: 5px;
+}
+
+.bookmark-preview {
+  font-family: 'Garamond', serif;
+  font-size: 0.9rem;
+  color: var(--ink-black, #1a1410);
+  font-style: italic;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+
+.bookmark-date {
+  font-size: 0.8rem;
+  color: var(--bronze, #cd7f32);
+}
+
+.remove-btn {
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: #999;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-left: 10px;
+}
+
+.remove-btn:hover {
+  background: rgba(139, 0, 0, 0.1);
+  border-color: var(--burgundy, #8b0000);
+  color: var(--burgundy, #8b0000);
+}
+
+/* Dark Mode */
+:host-context(body.dark-mode) .bookmarks-panel {
+  background: #1e2433;
+  border-color: var(--light-blue, #4a9eff);
+}
+
+:host-context(body.dark-mode) .panel-header {
+  background: linear-gradient(135deg, rgba(74, 158, 255, 0.2), rgba(135, 206, 235, 0.15));
+  border-color: var(--light-blue, #4a9eff);
+}
+
+:host-context(body.dark-mode) .panel-title {
+  color: var(--sky-blue, #87ceeb);
+}
+
+:host-context(body.dark-mode) .close-btn {
+  border-color: var(--light-blue, #4a9eff);
+  color: var(--light-blue, #4a9eff);
+}
+
+:host-context(body.dark-mode) .close-btn:hover {
+  background: var(--light-blue, #4a9eff);
+  color: white;
+}
+
+:host-context(body.dark-mode) .empty-icon {
+  color: var(--light-blue, #4a9eff);
+}
+
+:host-context(body.dark-mode) .empty-state p {
+  color: #f0ebe3;
+}
+
+:host-context(body.dark-mode) .bookmark-item {
+  background: rgba(30, 36, 51, 0.7);
+  border-color: rgba(74, 158, 255, 0.3);
+}
+
+:host-context(body.dark-mode) .bookmark-item:hover {
+  background: rgba(74, 158, 255, 0.15);
+  border-color: var(--light-blue, #4a9eff);
+}
+
+:host-context(body.dark-mode) .bookmark-reference {
+  color: var(--sky-blue, #87ceeb);
+}
+
+:host-context(body.dark-mode) .bookmark-preview {
+  color: #f0ebe3;
+}
+
+:host-context(body.dark-mode) .bookmark-date {
+  color: var(--light-blue, #4a9eff);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .bookmarks-panel {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .panel-header {
+    padding: 15px;
+  }
+
+  .panel-title {
+    font-size: 1.15rem;
+  }
+
+  .panel-content {
+    padding: 15px;
+  }
+
+  .bookmark-item {
+    padding: 12px;
+  }
+}

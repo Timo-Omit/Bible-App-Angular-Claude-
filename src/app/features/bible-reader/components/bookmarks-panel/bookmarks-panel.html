@@ -1,0 +1,48 @@
+<div class="bookmarks-overlay" *ngIf="isVisible" (click)="onClose()">
+  <div class="bookmarks-panel" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="panel-header">
+      <h2 class="panel-title">
+        <span>★</span> My Bookmarks <span>★</span>
+      </h2>
+      <button type="button" class="close-btn" (click)="onClose()">✕</button>
+    </div>
+
+    <!-- Content -->
+    <div class="panel-content">
+      <!-- Empty State -->
+      <div *ngIf="bookmarks.length === 0" class="empty-state">
+        <span class="empty-icon">☆</span>
+        <p>No bookmarks yet</p>
+        <p class="empty-hint">Tap the star icon on any verse to save it here</p>
+      </div>
+
+      <!-- Bookmarks List -->
+      <div class="bookmarks-list" *ngIf="bookmarks.length > 0">
+        <div
+          *ngFor="let bookmark of bookmarks; trackBy: trackByBookmarkId"
+          class="bookmark-item"
+          (click)="onSelectBookmark(bookmark)"
+        >
+          <div class="bookmark-content">
+            <div class="bookmark-reference">{{ bookmark.reference }}</div>
+            <div *ngIf="bookmark.text" class="bookmark-preview">
+              "{{ bookmark.text }}..."
+            </div>
+            <div class="bookmark-date">
+              Saved {{ getFormattedDate(bookmark.createdAt) }}
+            </div>
+          </div>
+          <button
+            type="button"
+            class="remove-btn"
+            (click)="removeBookmark(bookmark, $event)"
+            title="Remove bookmark"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

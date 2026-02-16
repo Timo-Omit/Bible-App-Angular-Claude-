@@ -1,0 +1,43 @@
+<div class="verse-display-container" role="main" aria-label="Bible text reader">
+  <!-- Reading Progress Bar (Logos-inspired) -->
+  <div *ngIf="verseContent" class="reading-progress-bar" role="progressbar" [attr.aria-valuenow]="readingProgress" aria-valuemin="0" aria-valuemax="100" aria-label="Reading progress">
+    <div class="progress-fill" [style.width.%]="readingProgress"></div>
+  </div>
+
+  <!-- Copy Tooltip (YouVersion-inspired) -->
+  <div *ngIf="showCopyTooltip" class="copy-tooltip" role="status" aria-live="polite">
+    <span aria-hidden="true">✓</span> {{ tooltipMessage }}
+  </div>
+
+  <!-- Loading state -->
+  <div *ngIf="!verseContent" class="empty-state" role="status">
+    <p class="mystical-text">
+      Select a Bible, Book, and Chapter to begin your journey through the Sacred Scrolls...
+    </p>
+  </div>
+
+  <!-- Verse content display with scrolling -->
+  <article *ngIf="verseContent"
+       class="verse-content"
+       [innerHTML]="sanitizedContent"
+       (scroll)="onScroll($event)"
+       role="article"
+       aria-label="Scripture text"
+       tabindex="0">
+  </article>
+
+  <!-- Multi-verse Copy Button (appears when verses selected) -->
+  <div *ngIf="selectedVerses.size > 0" class="multi-copy-controls" role="toolbar" aria-label="Selected verses actions">
+    <button type="button" class="copy-selected-btn" (click)="copySelectedVerses()" aria-label="Copy {{ selectedVerses.size }} selected verse{{ selectedVerses.size > 1 ? 's' : '' }}">
+      <span aria-hidden="true">📋</span> Copy {{ selectedVerses.size }} Verse<span *ngIf="selectedVerses.size > 1">s</span>
+    </button>
+    <button type="button" class="clear-selection-btn" (click)="selectedVerses.clear()" aria-label="Clear verse selection">
+      <span aria-hidden="true">✕</span> Clear
+    </button>
+  </div>
+
+  <!-- Reading Tips -->
+  <aside *ngIf="verseContent" class="reading-tips" aria-label="Reading tips">
+    <p class="tip-text"><span aria-hidden="true">💡</span> <strong>Tip:</strong> Click any verse number to copy it, or use Ctrl+Click to select multiple verses</p>
+  </aside>
+</div>

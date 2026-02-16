@@ -1,0 +1,48 @@
+<div class="votd-container" [class.expanded]="isExpanded">
+  <!-- Header with toggle -->
+  <div class="votd-header" (click)="toggleExpanded()">
+    <div class="votd-title">
+      <span class="votd-icon">✨</span>
+      <span>Verse of the Day</span>
+      <span class="votd-icon">✨</span>
+    </div>
+    <button type="button" class="expand-btn" [attr.aria-expanded]="isExpanded">
+      {{ isExpanded ? '▲' : '▼' }}
+    </button>
+  </div>
+
+  <!-- Content -->
+  <div class="votd-content" *ngIf="isExpanded">
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="votd-loading">
+      <span class="loading-spinner"></span>
+      Loading today's verse...
+    </div>
+
+    <!-- Verse Content -->
+    <div *ngIf="!isLoading && votd" class="votd-verse">
+      <blockquote class="verse-quote">
+        "{{ votd.text }}"
+      </blockquote>
+      <cite class="verse-reference">— {{ votd.reference }}</cite>
+
+      <!-- Actions -->
+      <div class="votd-actions">
+        <button type="button" class="votd-btn read-btn" (click)="onReadFullVerse()">
+          📖 Read Full Chapter
+        </button>
+        <button type="button" class="votd-btn copy-btn" (click)="copyVerse()">
+          📋 Copy
+        </button>
+        <button type="button" class="votd-btn share-btn" (click)="shareVerse()">
+          ↗️ Share
+        </button>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error" class="votd-error">
+      {{ error }}
+    </div>
+  </div>
+</div>

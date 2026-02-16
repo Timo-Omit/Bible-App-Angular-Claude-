@@ -1,0 +1,47 @@
+<div class="history-container" *ngIf="historyEntries.length > 0" [class.expanded]="isExpanded">
+  <!-- Header -->
+  <div class="history-header" (click)="toggleExpanded()">
+    <div class="history-title">
+      <span class="history-icon">📚</span>
+      <span>Continue Reading</span>
+    </div>
+    <button type="button" class="expand-btn">
+      {{ isExpanded ? '▲' : '▼' }}
+    </button>
+  </div>
+
+  <!-- Quick Access (always visible) -->
+  <div class="quick-access" *ngIf="!isExpanded && historyEntries.length > 0">
+    <button
+      type="button"
+      class="quick-entry"
+      (click)="onSelectEntry(historyEntries[0])"
+    >
+      <span class="entry-reference">{{ historyEntries[0].reference }}</span>
+      <span class="entry-time">{{ getTimeAgo(historyEntries[0].timestamp) }}</span>
+    </button>
+  </div>
+
+  <!-- Full History List -->
+  <div class="history-list" *ngIf="isExpanded">
+    <div
+      *ngFor="let entry of historyEntries; trackBy: trackByEntryId"
+      class="history-entry"
+      (click)="onSelectEntry(entry)"
+    >
+      <div class="entry-info">
+        <span class="entry-reference">{{ entry.reference }}</span>
+        <span class="entry-bible">{{ entry.bibleName }}</span>
+      </div>
+      <span class="entry-time">{{ getTimeAgo(entry.timestamp) }}</span>
+    </div>
+
+    <button
+      type="button"
+      class="clear-history-btn"
+      (click)="clearHistory(); $event.stopPropagation()"
+    >
+      Clear History
+    </button>
+  </div>
+</div>

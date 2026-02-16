@@ -1,0 +1,48 @@
+<div *ngIf="chapterRefs.length > 0" class="cross-refs-container" role="complementary" aria-label="Cross references">
+  <button
+    type="button"
+    class="cross-refs-header"
+    (click)="toggleExpanded()"
+    [attr.aria-expanded]="isExpanded"
+    aria-controls="cross-refs-list"
+  >
+    <div class="header-left">
+      <span class="cross-refs-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+      </span>
+      <span class="header-title">Cross References</span>
+      <span class="ref-count">({{ chapterRefs.length }} verse{{ chapterRefs.length !== 1 ? 's' : '' }})</span>
+    </div>
+    <span class="expand-icon" [class.expanded]="isExpanded" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </span>
+  </button>
+
+  <div *ngIf="isExpanded" id="cross-refs-list" class="cross-refs-list">
+    <div
+      *ngFor="let verse of chapterRefs; trackBy: trackByVerseId"
+      class="verse-refs"
+    >
+      <div class="verse-label">Verse {{ verse.verseNumber }}</div>
+      <div class="refs-row">
+        <button
+          *ngFor="let ref of verse.refs; trackBy: trackByTargetId"
+          type="button"
+          class="ref-chip"
+          [ngClass]="getRelationshipClass(ref.relationship)"
+          (click)="onReferenceClick(ref)"
+          [title]="getRelationshipLabel(ref.relationship) + ': ' + ref.targetReference"
+          [attr.aria-label]="getRelationshipLabel(ref.relationship) + ' ' + ref.targetReference"
+        >
+          <span class="ref-type">{{ getRelationshipLabel(ref.relationship) }}</span>
+          <span class="ref-text">{{ ref.targetReference }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

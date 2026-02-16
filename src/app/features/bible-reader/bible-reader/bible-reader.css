@@ -1,0 +1,140 @@
+.bible-reader-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  margin-bottom: 40px;
+  padding: 30px 20px;
+}
+
+.header-content {
+  text-align: center;
+  flex: 1;
+}
+
+.header-settings {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.app-title {
+  font-family: 'Garamond', serif;
+  font-size: 3rem;
+  color: var(--burgundy);
+  margin: 0 0 10px 0;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 2px;
+}
+
+.app-subtitle {
+  font-family: 'Garamond', serif;
+  font-size: 1.5rem;
+  color: #ffd700;
+  margin: 0;
+  font-style: italic;
+  font-weight: 700;
+  background: linear-gradient(120deg, rgba(255, 215, 0, 0.35), rgba(205, 127, 50, 0.35));
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 2px solid rgba(205, 127, 50, 0.6);
+  display: inline-block;
+  box-shadow: 0 4px 15px rgba(205, 127, 50, 0.5);
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.loading-indicator {
+  text-align: center;
+  padding: 20px;
+  font-family: 'Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  margin: 20px auto;
+  max-width: 400px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.error-message {
+  text-align: center;
+  padding: 20px;
+  font-family: 'Garamond', serif;
+  font-size: 1rem;
+  color: white;
+  background: linear-gradient(135deg, var(--burgundy), #a50000);
+  border-radius: 8px;
+  margin: 20px auto;
+  max-width: 600px;
+  box-shadow: 0 4px 12px rgba(139, 0, 0, 0.3);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Fullscreen reading mode */
+.bible-reader-container.fullscreen-reading {
+  max-width: 100%;
+  padding: 8px 16px;
+}
+
+.bible-reader-container.fullscreen-reading .verse-display-wrapper {
+  min-height: calc(100vh - 100px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .bible-reader-container {
+    padding: 15px;
+    padding-bottom: 70px; /* Space for mobile bottom nav */
+  }
+
+  .app-header {
+    margin-bottom: 30px;
+    padding: 20px 10px;
+  }
+
+  .header-settings {
+    top: 15px;
+    right: 10px;
+  }
+
+  .app-title {
+    font-size: 2rem;
+  }
+
+  .app-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .bible-reader-container.fullscreen-reading {
+    padding-top: 4px;
+    padding-bottom: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-title {
+    font-size: 1.5rem;
+  }
+
+  .app-subtitle {
+    font-size: 1rem;
+  }
+}

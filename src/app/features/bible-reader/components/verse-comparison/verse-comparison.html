@@ -1,0 +1,74 @@
+@if (isVisible) {
+  <div class="comparison-overlay" (click)="close()">
+    <div class="comparison-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Compare Translations</h2>
+        <span class="reference-badge">{{ reference }}</span>
+        <button class="close-btn" (click)="close()" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Bible Selection -->
+      <div class="bible-selector">
+        <span class="selector-label">Select translations to compare (max 5):</span>
+        <div class="bible-chips">
+          @for (bible of availableBibles; track bible.id) {
+            <button
+              class="bible-chip"
+              [class.selected]="isBibleSelected(bible.id)"
+              [class.disabled]="!isBibleSelected(bible.id) && selectedBibles.length >= 5"
+              (click)="toggleBible(bible.id)"
+              [disabled]="!isBibleSelected(bible.id) && selectedBibles.length >= 5"
+            >
+              {{ bible.abbreviation || bible.name }}
+            </button>
+          }
+        </div>
+        <button class="compare-btn" (click)="loadComparison()" [disabled]="selectedBibles.length === 0">
+          Compare
+        </button>
+      </div>
+
+      <!-- Comparison Results -->
+      <div class="comparison-results">
+        @if (comparisonVerses.length === 0) {
+          <div class="empty-state">
+            <p>Select translations and click Compare to see the verse in different versions</p>
+          </div>
+        }
+
+        @for (verse of comparisonVerses; track verse.bibleId) {
+          <div class="verse-card" [class.error]="verse.error">
+            <div class="verse-header">
+              <span class="bible-name">{{ verse.bibleName }}</span>
+              @if (verse.loading) {
+                <span class="loading-indicator">Loading...</span>
+              }
+            </div>
+            <div class="verse-text">
+              @if (verse.loading) {
+                <div class="skeleton"></div>
+              } @else {
+                {{ verse.text }}
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Actions -->
+      @if (comparisonVerses.length > 0) {
+        <div class="modal-actions">
+          <button class="action-btn" (click)="copyAll()">
+            <span class="btn-icon">📋</span>
+            Copy All
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+}

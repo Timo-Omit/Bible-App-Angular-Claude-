@@ -1,0 +1,30 @@
+<div class="swipe-container">
+  <!-- Left edge indicator (next chapter) -->
+  <div
+    class="swipe-edge-indicator left"
+    [class.active]="swipeIndicator === 'left'"
+    [style.opacity]="swipeIndicator === 'left' ? swipeProgress : 0"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+    <span>Next</span>
+  </div>
+
+  <!-- Content projection -->
+  <ng-content></ng-content>
+
+  <!-- Right edge indicator (previous chapter) -->
+  <div
+    class="swipe-edge-indicator right"
+    [class.active]="swipeIndicator === 'right'"
+    [style.opacity]="swipeIndicator === 'right' ? swipeProgress : 0"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+    <span>Previous</span>
+  </div>
+</div>

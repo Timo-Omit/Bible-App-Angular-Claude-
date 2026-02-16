@@ -1,0 +1,146 @@
+<div class="bible-reader-container" [class.fullscreen-reading]="isFullscreenReading" [style.--font-scale]="fontSize / 100">
+  <!-- PWA Install Prompt -->
+  <app-pwa-install-prompt></app-pwa-install-prompt>
+
+  <!-- Offline Indicator -->
+  <app-offline-indicator></app-offline-indicator>
+
+  <!-- Header (hidden in fullscreen reading mode) -->
+  <header class="app-header" *ngIf="!isFullscreenReading">
+    <div class="header-content">
+      <h1 class="app-title">The Sacred Scrolls</h1>
+      <p class="app-subtitle">Where Intelligence Meets Faith</p>
+    </div>
+    <div class="header-settings">
+      <app-settings
+        (openBookmarks)="openBookmarksPanel()"
+        (openReadingPlans)="openReadingPlans()"
+        (fontSizeChanged)="onFontSizeChanged($event)"
+      ></app-settings>
+    </div>
+  </header>
+
+  <!-- Verse of the Day (hidden in fullscreen) -->
+  <app-verse-of-the-day
+    *ngIf="!isFullscreenReading"
+    (navigateToVerse)="onNavigateToVerse($event)"
+  ></app-verse-of-the-day>
+
+  <!-- Reading History / Continue Reading (hidden in fullscreen) -->
+  <app-reading-history
+    *ngIf="!isFullscreenReading"
+    (navigateToChapter)="onNavigateToChapter($event)"
+  ></app-reading-history>
+
+  <!-- Reading Progress Tracker (hidden in fullscreen) -->
+  @if (!isFullscreenReading) {
+    @if (selectedBibleId$ | async; as bibleId) {
+      <app-reading-progress
+        [bibleId]="bibleId"
+        [bibleName]="'Bible'"
+      ></app-reading-progress>
+    }
+  }
+
+  <!-- Error Message -->
+  @if (error$ | async; as errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+  }
+
+  <!-- Selection Panel (hidden in fullscreen) -->
+  <app-selection-panel *ngIf="!isFullscreenReading"></app-selection-panel>
+
+  <!-- Search Bar (hidden in fullscreen) -->
+  <app-search-bar
+    *ngIf="!isFullscreenReading"
+    [disabled]="isSearchDisabled"
+    (searchRequested)="onSearchRequested($event)"
+  ></app-search-bar>
+
+  <!-- Verse Display with swipe navigation and font scaling -->
+  <app-swipe-navigation
+    (swipeLeft)="navigateToNextChapter()"
+    (swipeRight)="navigateToPreviousChapter()"
+  >
+    <div class="verse-display-wrapper" [style.font-size.%]="fontSize">
+      <app-verse-display
+        [verseContent]="verseContent$ | async"
+        [highlightedVerseId]="highlightedVerseId$ | async"
+      ></app-verse-display>
+    </div>
+  </app-swipe-navigation>
+
+  <!-- Cross References Panel -->
+  <app-cross-references-panel
+    *ngIf="!isFullscreenReading"
+    [chapterId]="selectedChapterId$ | async"
+    (navigateToVerse)="onCrossRefNavigate($event)"
+  ></app-cross-references-panel>
+
+  <!-- Audio Player -->
+  <app-audio-player
+    [chapterId]="selectedChapterId$ | async"
+    [bibleId]="selectedBibleId$ | async"
+  ></app-audio-player>
+
+  <!-- Search Modal -->
+  <app-search-modal
+    [isVisible]="searchModalVisible"
+    [results]="searchResults"
+    [isLoading]="searchLoading"
+    (verseSelected)="onVerseSelectedFromSearch($event)"
+    (modalClosed)="onSearchModalClosed()"
+  ></app-search-modal>
+
+  <!-- Bookmarks Panel -->
+  <app-bookmarks-panel
+    (navigateToVerse)="onNavigateToVerse($event)"
+  ></app-bookmarks-panel>
+
+  <!-- Keyboard Help Modal -->
+  @if (showKeyboardHelp) {
+    <app-keyboard-help
+      (closed)="closeKeyboardHelp()"
+    ></app-keyboard-help>
+  }
+
+  <!-- Reading Plans Modal -->
+  @if (showReadingPlans) {
+    <app-reading-plans
+      (closed)="closeReadingPlans()"
+      (navigateToChapter)="onNavigateToChapter($event)"
+    ></app-reading-plans>
+  }
+
+  <!-- Share Card Modal -->
+  @if (showShareCard) {
+    <app-share-card
+      [isVisible]="showShareCard"
+      [reference]="shareCardReference"
+      [verseText]="shareCardText"
+      (closed)="closeShareCard()"
+    ></app-share-card>
+  }
+
+  <!-- Verse Comparison Modal -->
+  @if (showVerseComparison) {
+    <app-verse-comparison
+      [verseId]="comparisonVerseId"
+      [reference]="comparisonReference"
+      (closed)="closeVerseComparison()"
+    ></app-verse-comparison>
+  }
+
+  <!-- Mobile Bottom Navigation -->
+  <app-mobile-bottom-nav
+    [hasChapter]="hasChapter"
+    [isFullscreen]="isFullscreenReading"
+    (previousChapter)="navigateToPreviousChapter()"
+    (nextChapter)="navigateToNextChapter()"
+    (toggleFullscreen)="toggleFullscreenReading()"
+    (openBookmarks)="openBookmarksPanel()"
+    (openSearch)="focusSearchInput()"
+  ></app-mobile-bottom-nav>
+</div>

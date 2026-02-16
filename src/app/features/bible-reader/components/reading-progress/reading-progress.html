@@ -1,0 +1,83 @@
+<div
+  class="progress-container"
+  [class.expanded]="isExpanded"
+  role="region"
+  aria-label="Reading progress tracker"
+>
+  <!-- Header -->
+  <button
+    type="button"
+    class="progress-header"
+    (click)="toggleExpanded()"
+    [attr.aria-expanded]="isExpanded"
+    aria-controls="progress-details"
+  >
+    <div class="progress-title">
+      <span class="progress-icon" aria-hidden="true">📖</span>
+      <span>Reading Progress</span>
+    </div>
+    <div class="progress-summary">
+      <span class="progress-percent">{{ progressPercentage | number:'1.1-1' }}%</span>
+      <span class="expand-indicator" aria-hidden="true">{{ isExpanded ? '▲' : '▼' }}</span>
+    </div>
+  </button>
+
+  <!-- Progress Bar (always visible) -->
+  <div class="progress-bar-container" role="progressbar" [attr.aria-valuenow]="progressPercentage" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" [style.width]="progressBarWidth">
+        <div class="progress-bar-glow"></div>
+      </div>
+    </div>
+    <div class="progress-milestone" [style.left]="'25%'" [class.achieved]="progressPercentage >= 25">
+      <span class="milestone-marker" aria-hidden="true">✦</span>
+    </div>
+    <div class="progress-milestone" [style.left]="'50%'" [class.achieved]="progressPercentage >= 50">
+      <span class="milestone-marker" aria-hidden="true">✦</span>
+    </div>
+    <div class="progress-milestone" [style.left]="'75%'" [class.achieved]="progressPercentage >= 75">
+      <span class="milestone-marker" aria-hidden="true">✦</span>
+    </div>
+    <div class="progress-milestone" [style.left]="'100%'" [class.achieved]="progressPercentage >= 100">
+      <span class="milestone-marker" aria-hidden="true">★</span>
+    </div>
+  </div>
+
+  <!-- Motivational Message -->
+  <p class="motivational-message">{{ motivationalMessage }}</p>
+
+  <!-- Expanded Details -->
+  <div id="progress-details" class="progress-details" *ngIf="isExpanded">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-value">{{ chaptersRead }}</span>
+        <span class="stat-label">Chapters Read</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ remainingChapters }}</span>
+        <span class="stat-label">Remaining</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ totalChapters }}</span>
+        <span class="stat-label">Total Chapters</span>
+      </div>
+    </div>
+
+    <div class="testament-progress">
+      <div class="testament-section">
+        <span class="testament-label">Old Testament</span>
+        <span class="testament-chapters">{{ oldTestamentChapters }} chapters</span>
+      </div>
+      <div class="testament-section">
+        <span class="testament-label">New Testament</span>
+        <span class="testament-chapters">{{ newTestamentChapters }} chapters</span>
+      </div>
+    </div>
+
+    @if (remainingChapters > 0) {
+      <p class="days-estimate">
+        At 1 chapter per day, you'll finish in <strong>{{ estimatedDaysRemaining }}</strong> days
+      </p>
+    }
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<nav class="mobile-bottom-nav" role="navigation" aria-label="Quick actions">
+  <button
+    type="button"
+    class="nav-btn"
+    (click)="onPrevious()"
+    [disabled]="!hasChapter"
+    aria-label="Previous chapter"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+    <span>Prev</span>
+  </button>
+
+  <button
+    type="button"
+    class="nav-btn"
+    (click)="onOpenSearch()"
+    aria-label="Search"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+    <span>Search</span>
+  </button>
+
+  <button
+    type="button"
+    class="nav-btn"
+    (click)="onToggleFullscreen()"
+    [attr.aria-label]="isFullscreen ? 'Exit fullscreen reading' : 'Fullscreen reading'"
+  >
+    <svg *ngIf="!isFullscreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <polyline points="15 3 21 3 21 9"></polyline>
+      <polyline points="9 21 3 21 3 15"></polyline>
+      <line x1="21" y1="3" x2="14" y2="10"></line>
+      <line x1="3" y1="21" x2="10" y2="14"></line>
+    </svg>
+    <svg *ngIf="isFullscreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <polyline points="4 14 10 14 10 20"></polyline>
+      <polyline points="20 10 14 10 14 4"></polyline>
+      <line x1="14" y1="10" x2="21" y2="3"></line>
+      <line x1="3" y1="21" x2="10" y2="14"></line>
+    </svg>
+    <span>{{ isFullscreen ? 'Exit' : 'Focus' }}</span>
+  </button>
+
+  <button
+    type="button"
+    class="nav-btn"
+    (click)="onOpenBookmarks()"
+    aria-label="Bookmarks"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>Saved</span>
+  </button>
+
+  <button
+    type="button"
+    class="nav-btn"
+    (click)="onNext()"
+    [disabled]="!hasChapter"
+    aria-label="Next chapter"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+    <span>Next</span>
+  </button>
+</nav>

@@ -1,0 +1,55 @@
+<div class="search-container" [formGroup]="searchForm" role="search" aria-label="Search scripture">
+  <div class="search-input-wrapper">
+    <label for="search-input" class="sr-only">Search the Bible</label>
+    <input
+      id="search-input"
+      type="search"
+      formControlName="query"
+      class="search-input"
+      placeholder="Search the Sacred Scrolls..."
+      (keypress)="onKeyPress($event)"
+      [disabled]="disabled"
+      aria-describedby="search-help"
+      autocomplete="off"
+    />
+    <button
+      type="submit"
+      class="search-button"
+      (click)="onSearch()"
+      [disabled]="disabled || !searchForm.get('query')?.value"
+      aria-label="Search"
+    >
+      Search
+    </button>
+  </div>
+
+  <fieldset class="search-options" aria-label="Search options">
+    <legend class="sr-only">Search Options</legend>
+    <label class="checkbox-label">
+      <input
+        type="checkbox"
+        formControlName="fuzzyMatch"
+        [disabled]="disabled"
+        aria-describedby="fuzzy-help"
+      />
+      <span>Fuzzy Matching</span>
+    </label>
+
+    <label class="checkbox-label">
+      <input
+        type="checkbox"
+        formControlName="filterBySelection"
+        [disabled]="disabled"
+        aria-describedby="filter-help"
+      />
+      <span>Filter by Current Selection</span>
+    </label>
+  </fieldset>
+
+  <!-- Screen reader help text -->
+  <div class="sr-only">
+    <span id="search-help">Enter keywords or phrases to search in the Bible</span>
+    <span id="fuzzy-help">Enable to find similar matches even with spelling variations</span>
+    <span id="filter-help">Enable to search only within the currently selected book</span>
+  </div>
+</div>

@@ -1,0 +1,172 @@
+@if (isVisible) {
+  <div class="plans-overlay" (click)="close()">
+    <div class="plans-modal" (click)="$event.stopPropagation()">
+      <!-- Header -->
+      <div class="modal-header">
+        @if (viewMode !== 'list') {
+          <button class="back-btn" (click)="backToList()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+        }
+        <h2>
+          @switch (viewMode) {
+            @case ('list') { Reading Plans }
+            @case ('detail') { {{ selectedPlan?.name }} }
+            @case ('progress') { Your Progress }
+          }
+        </h2>
+        <button class="close-btn" (click)="close()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- List View: Active Plans + Available Plans -->
+      @if (viewMode === 'list') {
+        <div class="plans-content">
+          <!-- Active Plans Section -->
+          @if (activeUserPlans.length > 0) {
+            <div class="section">
+              <h3 class="section-title">Your Active Plans</h3>
+              @for (userPlan of activeUserPlans; track userPlan.id) {
+                <div class="plan-card active" (click)="showProgress(userPlan)">
+                  <div class="plan-info">
+                    <span class="plan-name">{{ userPlan.planName }}</span>
+                    <span class="plan-progress">
+                      Day {{ getCurrentDayNumber(userPlan) }} · {{ getProgressPercent(userPlan) }}% complete
+                    </span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" [style.width.%]="getProgressPercent(userPlan)"></div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- Available Plans Section -->
+          <div class="section">
+            <h3 class="section-title">Available Plans</h3>
+            @for (plan of availablePlans; track plan.id) {
+              <div class="plan-card" (click)="showPlanDetails(plan)">
+                <div class="plan-info">
+                  <span class="plan-name">{{ plan.name }}</span>
+                  <span class="plan-duration">{{ plan.totalDays }} days</span>
+                </div>
+                <p class="plan-desc">{{ plan.description }}</p>
+                @if (isPlanActive(plan.id)) {
+                  <span class="active-badge">Active</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Detail View: Plan Info + Start Button -->
+      @if (viewMode === 'detail' && selectedPlan) {
+        <div class="plans-content">
+          <div class="plan-detail">
+            <div class="detail-header">
+              <span class="plan-icon">📖</span>
+              <div>
+                <h3>{{ selectedPlan.name }}</h3>
+                <p class="duration">{{ selectedPlan.totalDays }} days</p>
+              </div>
+            </div>
+
+            <p class="description">{{ selectedPlan.description }}</p>
+
+            <div class="detail-stats">
+              <div class="stat">
+                <span class="stat-value">{{ selectedPlan.totalDays }}</span>
+                <span class="stat-label">Days</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">{{ selectedPlan.readings.length }}</span>
+                <span class="stat-label">Readings</span>
+              </div>
+            </div>
+
+            @if (isPlanActive(selectedPlan.id)) {
+              <button class="action-btn secondary" (click)="showProgress(getActivePlan(selectedPlan.id)!)">
+                View Progress
+              </button>
+            } @else {
+              <button class="action-btn primary" (click)="startPlan(selectedPlan)">
+                Start This Plan
+              </button>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Progress View: Daily Checklist -->
+      @if (viewMode === 'progress' && activePlanProgress && selectedPlan) {
+        <div class="plans-content">
+          <div class="progress-header">
+            <div class="progress-circle">
+              <svg viewBox="0 0 36 36">
+                <path
+                  class="circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                />
+                <path
+                  class="circle-progress"
+                  [style.stroke-dasharray]="getProgressPercent(activePlanProgress) + ', 100'"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                />
+              </svg>
+              <span class="percent">{{ getProgressPercent(activePlanProgress) }}%</span>
+            </div>
+            <div class="progress-info">
+              <p class="days-done">{{ activePlanProgress.completedDays.length }} of {{ selectedPlan.totalDays }} days</p>
+              <p class="current-day">Currently on Day {{ getCurrentDayNumber(activePlanProgress) }}</p>
+            </div>
+          </div>
+
+          <!-- Day List -->
+          <div class="day-list">
+            @for (reading of selectedPlan.readings.slice(0, 30); track reading.day) {
+              <div
+                class="day-item"
+                [class.completed]="activePlanProgress.completedDays.includes(reading.day)"
+                [class.current]="reading.day === getCurrentDayNumber(activePlanProgress)"
+              >
+                <div class="day-check" (click)="completeDay(reading.day)">
+                  @if (activePlanProgress.completedDays.includes(reading.day)) {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  }
+                </div>
+                <div class="day-info">
+                  <span class="day-number">Day {{ reading.day }}</span>
+                  <span class="day-passages">
+                    @for (passage of reading.passages.slice(0, 3); track passage; let last = $last) {
+                      <a (click)="goToReading(passage); $event.stopPropagation()">{{ passage }}</a>@if (!last) {, }
+                    }
+                    @if (reading.passages.length > 3) {
+                      <span>+{{ reading.passages.length - 3 }} more</span>
+                    }
+                  </span>
+                </div>
+              </div>
+            }
+            @if (selectedPlan.readings.length > 30) {
+              <p class="more-days">+ {{ selectedPlan.readings.length - 30 }} more days</p>
+            }
+          </div>
+
+          <button class="action-btn danger" (click)="removePlan(activePlanProgress)">
+            Remove Plan
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+}

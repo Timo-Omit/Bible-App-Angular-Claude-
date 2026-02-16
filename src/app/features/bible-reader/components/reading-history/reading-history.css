@@ -1,0 +1,216 @@
+.history-container {
+  margin: 15px auto;
+  max-width: 900px;
+  background: var(--parchment, #f9f3e8);
+  border: 1px solid var(--bronze, #cd7f32);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, rgba(205, 127, 50, 0.15), rgba(205, 127, 50, 0.1));
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.history-header:hover {
+  background: linear-gradient(135deg, rgba(205, 127, 50, 0.25), rgba(205, 127, 50, 0.15));
+}
+
+.history-title {
+  font-family: 'Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ravenclaw-blue, #0e1a40);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-icon {
+  font-size: 1.1rem;
+}
+
+.expand-btn {
+  background: none;
+  border: none;
+  font-size: 0.8rem;
+  color: var(--bronze, #cd7f32);
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+/* Quick Access Bar */
+.quick-access {
+  padding: 8px 16px 12px;
+}
+
+.quick-entry {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, var(--bronze, #cd7f32), var(--dark-bronze, #a56329));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Garamond', serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quick-entry:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(205, 127, 50, 0.4);
+}
+
+.quick-entry .entry-reference {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.quick-entry .entry-time {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+/* Full History List */
+.history-list {
+  padding: 0 16px 16px;
+}
+
+.history-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(205, 127, 50, 0.2);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-entry:hover {
+  background: rgba(205, 127, 50, 0.1);
+  border-color: var(--bronze, #cd7f32);
+  transform: translateX(4px);
+}
+
+.entry-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.entry-reference {
+  font-family: 'Garamond', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-black, #1a1410);
+}
+
+.entry-bible {
+  font-size: 0.8rem;
+  color: var(--bronze, #cd7f32);
+}
+
+.entry-time {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.clear-history-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  background: transparent;
+  border: 1px dashed var(--bronze, #cd7f32);
+  border-radius: 6px;
+  color: var(--bronze, #cd7f32);
+  font-family: 'Garamond', serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-history-btn:hover {
+  background: rgba(139, 0, 0, 0.1);
+  border-color: var(--burgundy, #8b0000);
+  color: var(--burgundy, #8b0000);
+}
+
+/* Dark mode */
+:host-context(body.dark-mode) .history-container {
+  background: #1e2433;
+  border-color: var(--light-blue, #4a9eff);
+}
+
+:host-context(body.dark-mode) .history-header {
+  background: linear-gradient(135deg, rgba(74, 158, 255, 0.15), rgba(74, 158, 255, 0.1));
+}
+
+:host-context(body.dark-mode) .history-header:hover {
+  background: linear-gradient(135deg, rgba(74, 158, 255, 0.25), rgba(74, 158, 255, 0.15));
+}
+
+:host-context(body.dark-mode) .history-title {
+  color: var(--sky-blue, #87ceeb);
+}
+
+:host-context(body.dark-mode) .expand-btn {
+  color: var(--light-blue, #4a9eff);
+}
+
+:host-context(body.dark-mode) .history-entry {
+  background: rgba(30, 36, 51, 0.6);
+  border-color: rgba(74, 158, 255, 0.2);
+}
+
+:host-context(body.dark-mode) .history-entry:hover {
+  background: rgba(74, 158, 255, 0.1);
+  border-color: var(--light-blue, #4a9eff);
+}
+
+:host-context(body.dark-mode) .entry-reference {
+  color: #f0ebe3;
+}
+
+:host-context(body.dark-mode) .entry-bible {
+  color: var(--sky-blue, #87ceeb);
+}
+
+:host-context(body.dark-mode) .entry-time {
+  color: #aaa;
+}
+
+:host-context(body.dark-mode) .clear-history-btn {
+  border-color: var(--light-blue, #4a9eff);
+  color: var(--light-blue, #4a9eff);
+}
+
+:host-context(body.dark-mode) .clear-history-btn:hover {
+  background: rgba(139, 0, 0, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .history-container {
+    margin: 10px;
+  }
+
+  .history-header {
+    padding: 10px 14px;
+  }
+
+  .history-title {
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,61 @@
+<div class="audio-player-container" *ngIf="hasAudio">
+  <div class="audio-player">
+    <div class="audio-header">
+      <span class="audio-icon">♫</span>
+      <span class="audio-title">Chapter Audio</span>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading$ | async" class="audio-loading">
+      Loading audio...
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error$ | async as error" class="audio-error">
+      {{ error }}
+    </div>
+
+    <!-- Audio Controls -->
+    <div *ngIf="!(isLoading$ | async) && !(error$ | async)" class="audio-controls">
+      <!-- Play/Pause Button -->
+      <button
+        class="play-pause-btn"
+        (click)="togglePlayPause()"
+        type="button"
+      >
+        <span *ngIf="!(isPlaying$ | async)">▶</span>
+        <span *ngIf="isPlaying$ | async">⏸</span>
+      </button>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <input
+          type="range"
+          class="progress-bar"
+          [min]="0"
+          [max]="(duration$ | async) || 0"
+          [value]="(currentTime$ | async) || 0"
+          (input)="onSeek($event)"
+        />
+        <div class="time-display">
+          <span class="current-time">{{ formatTime((currentTime$ | async) || 0) }}</span>
+          <span class="duration">{{ formatTime((duration$ | async) || 0) }}</span>
+        </div>
+      </div>
+
+      <!-- Volume Control -->
+      <div class="volume-container">
+        <span class="volume-icon">🔊</span>
+        <input
+          type="range"
+          class="volume-slider"
+          min="0"
+          max="1"
+          step="0.1"
+          [value]="(volume$ | async) || 1"
+          (input)="onVolumeChange($event)"
+        />
+      </div>
+    </div>
+  </div>
+</div>

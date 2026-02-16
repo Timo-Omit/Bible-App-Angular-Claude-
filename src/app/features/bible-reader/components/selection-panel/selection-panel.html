@@ -1,0 +1,93 @@
+<div class="selection-panel" role="navigation" aria-label="Bible navigation">
+  <div class="select-container">
+    <!-- Bible Translation Dropdown -->
+    <div class="select-group">
+      <label for="bible-select" class="mystical-label">
+        <span aria-hidden="true">◆</span> Choose Your Translation <span aria-hidden="true">◆</span>
+      </label>
+      <select
+        id="bible-select"
+        class="mystical-select"
+        [value]="selectedBibleId || ''"
+        (change)="onBibleChange($event)"
+        aria-describedby="bible-help"
+      >
+        <option value="">Select a Bible...</option>
+        <!-- Recommended Free Translations -->
+        <optgroup label="★ Free Translations (Public Domain)">
+          <ng-container *ngFor="let bible of bibles$ | async; trackBy: trackByBibleId">
+            <option *ngIf="isRecommendedBible(bible.id)" [value]="bible.id">
+              {{ bible.name }}
+            </option>
+          </ng-container>
+        </optgroup>
+        <!-- Other Translations (if showing all) -->
+        <optgroup *ngIf="showAllBibles" label="Other Translations">
+          <ng-container *ngFor="let bible of bibles$ | async; trackBy: trackByBibleId">
+            <option *ngIf="!isRecommendedBible(bible.id)" [value]="bible.id">
+              {{ bible.name }}
+            </option>
+          </ng-container>
+        </optgroup>
+      </select>
+      <button
+        type="button"
+        class="toggle-all-btn"
+        (click)="toggleShowAllBibles()"
+        [attr.aria-expanded]="showAllBibles"
+        aria-controls="bible-select"
+      >
+        {{ showAllBibles ? 'Show Less' : 'Show All Translations' }}
+      </button>
+    </div>
+
+    <!-- Book Dropdown -->
+    <div class="select-group">
+      <label for="book-select" class="mystical-label">
+        <span aria-hidden="true">◆</span> Choose a Book <span aria-hidden="true">◆</span>
+      </label>
+      <select
+        id="book-select"
+        class="mystical-select"
+        [value]="selectedBookId || ''"
+        (change)="onBookChange($event)"
+        [disabled]="!selectedBibleId"
+        [attr.aria-disabled]="!selectedBibleId"
+        aria-describedby="book-help"
+      >
+        <option value="">Select a Book...</option>
+        <option *ngFor="let book of books$ | async; trackBy: trackByBookId" [value]="book.id">
+          {{ book.name }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Chapter Dropdown -->
+    <div class="select-group">
+      <label for="chapter-select" class="mystical-label">
+        <span aria-hidden="true">◆</span> Choose a Chapter <span aria-hidden="true">◆</span>
+      </label>
+      <select
+        id="chapter-select"
+        class="mystical-select"
+        [value]="selectedChapterId || ''"
+        (change)="onChapterChange($event)"
+        [disabled]="!selectedBookId"
+        [attr.aria-disabled]="!selectedBookId"
+        aria-describedby="chapter-help"
+      >
+        <option value="">Select a Chapter...</option>
+        <option *ngFor="let chapter of chapters$ | async; trackBy: trackByChapterId" [value]="chapter.id">
+          Chapter {{ chapter.number }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Screen reader only help text -->
+  <div class="sr-only">
+    <span id="bible-help">Select a Bible translation to begin reading</span>
+    <span id="book-help">Select a book from the Bible. Choose a translation first.</span>
+    <span id="chapter-help">Select a chapter to read. Choose a book first.</span>
+  </div>
+</div>

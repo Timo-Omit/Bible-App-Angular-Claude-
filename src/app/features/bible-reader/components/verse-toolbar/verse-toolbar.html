@@ -1,0 +1,120 @@
+<div
+  *ngIf="isVisible"
+  class="verse-toolbar"
+  [style.left.px]="position.x"
+  [style.top.px]="position.y"
+>
+  <!-- Main toolbar buttons -->
+  <div class="toolbar-buttons">
+    <!-- Bookmark -->
+    <button
+      type="button"
+      class="toolbar-btn"
+      [class.active]="isBookmarked"
+      (click)="toggleBookmark()"
+      title="Bookmark this verse"
+    >
+      <span class="btn-icon">{{ isBookmarked ? '★' : '☆' }}</span>
+    </button>
+
+    <!-- Highlight -->
+    <button
+      type="button"
+      class="toolbar-btn"
+      [class.active]="currentHighlight"
+      [style.background-color]="currentHighlight ? getHighlightColorHex(currentHighlight.color) : ''"
+      (click)="toggleHighlightPicker()"
+      title="Highlight verse"
+    >
+      <span class="btn-icon">🖍️</span>
+    </button>
+
+    <!-- Note -->
+    <button
+      type="button"
+      class="toolbar-btn"
+      [class.active]="existingNotes.length > 0"
+      (click)="toggleNoteInput()"
+      title="Add note"
+    >
+      <span class="btn-icon">📝</span>
+      <span *ngIf="existingNotes.length > 0" class="note-badge">{{ existingNotes.length }}</span>
+    </button>
+
+    <!-- Copy -->
+    <button
+      type="button"
+      class="toolbar-btn"
+      (click)="copyVerse()"
+      title="Copy verse"
+    >
+      <span class="btn-icon">📋</span>
+    </button>
+
+    <!-- Share -->
+    <button
+      type="button"
+      class="toolbar-btn"
+      (click)="shareVerse()"
+      title="Share verse"
+    >
+      <span class="btn-icon">↗️</span>
+    </button>
+
+    <!-- Close -->
+    <button
+      type="button"
+      class="toolbar-btn close-btn"
+      (click)="onClose()"
+      title="Close"
+    >
+      <span class="btn-icon">✕</span>
+    </button>
+  </div>
+
+  <!-- Highlight Color Picker -->
+  <div *ngIf="showHighlightPicker" class="highlight-picker">
+    <div class="color-options">
+      <button
+        *ngFor="let color of highlightColors"
+        type="button"
+        class="color-btn"
+        [style.background-color]="color.hex"
+        [class.selected]="currentHighlight?.color === color.name"
+        (click)="setHighlight(color.name)"
+        [title]="color.label"
+      ></button>
+      <button
+        *ngIf="currentHighlight"
+        type="button"
+        class="remove-highlight-btn"
+        (click)="removeHighlight()"
+        title="Remove highlight"
+      >
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Note Input -->
+  <div *ngIf="showNoteInput" class="note-input-container">
+    <textarea
+      class="note-textarea"
+      [(ngModel)]="noteText"
+      placeholder="Write your note..."
+      rows="3"
+    ></textarea>
+    <div class="note-actions">
+      <button type="button" class="save-note-btn" (click)="saveNote()">
+        Save Note
+      </button>
+    </div>
+    <!-- Existing Notes -->
+    <div *ngIf="existingNotes.length > 0" class="existing-notes">
+      <div *ngFor="let note of existingNotes" class="note-item">
+        <p class="note-content">{{ note.content }}</p>
+        <span class="note-date">{{ note.createdAt | date:'short' }}</span>
+      </div>
+    </div>
+  </div>
+</div>

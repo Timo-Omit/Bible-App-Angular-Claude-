@@ -1,0 +1,80 @@
+@if (isVisible) {
+  <div class="share-card-overlay" (click)="close()">
+    <div class="share-card-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Create Share Card</h2>
+        <button class="close-btn" (click)="close()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-content">
+        <!-- Canvas Preview -->
+        <div class="canvas-container">
+          <canvas #cardCanvas class="preview-canvas"></canvas>
+        </div>
+
+        <!-- Customization Options -->
+        <div class="options-panel">
+          <!-- Theme Selection -->
+          <div class="option-group">
+            <label class="option-label">Theme</label>
+            <div class="theme-grid">
+              @for (theme of themes; track theme.id) {
+                <button
+                  class="theme-btn"
+                  [class.selected]="selectedTheme.id === theme.id"
+                  [style.background]="theme.background"
+                  (click)="selectTheme(theme)"
+                  [title]="theme.name"
+                >
+                  <span class="theme-name" [style.color]="theme.textColor">{{ theme.name }}</span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Font Size -->
+          <div class="option-group">
+            <label class="option-label">Font Size: {{ fontSize }}px</label>
+            <input
+              type="range"
+              min="16"
+              max="36"
+              [value]="fontSize"
+              (input)="updateFontSize($any($event.target).valueAsNumber)"
+              class="font-slider"
+            />
+          </div>
+
+          <!-- Watermark Toggle -->
+          <div class="option-group">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                [checked]="showWatermark"
+                (change)="toggleWatermark()"
+              />
+              <span>Show "The Sacred Scrolls" watermark</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="modal-actions">
+        <button class="action-btn secondary" (click)="copyToClipboard()">
+          <span class="btn-icon">📋</span>
+          Copy to Clipboard
+        </button>
+        <button class="action-btn primary" (click)="downloadCard()">
+          <span class="btn-icon">⬇</span>
+          Download Image
+        </button>
+      </div>
+    </div>
+  </div>
+}

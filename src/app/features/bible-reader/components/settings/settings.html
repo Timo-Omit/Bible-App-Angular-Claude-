@@ -1,0 +1,267 @@
+<div class="settings-container">
+  <!-- Settings Gear Icon Button -->
+  <button
+    type="button"
+    class="settings-btn"
+    (click)="toggleSettings()"
+    [class.active]="isOpen"
+    title="Settings"
+    aria-label="Open settings"
+  >
+    <svg class="gear-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <!-- Settings Dropdown -->
+  <div class="settings-dropdown" *ngIf="isOpen">
+    <div class="settings-header">
+      <span class="settings-title">Settings</span>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="settings-section">
+      <span class="section-label">Quick Actions</span>
+      <div class="quick-actions">
+        <button type="button" class="action-btn" (click)="onOpenBookmarks()" title="My Bookmarks">
+          <span class="action-icon">★</span>
+          <span class="action-text">Bookmarks</span>
+          @if (bookmarkCount > 0) {
+            <span class="action-badge">{{ bookmarkCount }}</span>
+          }
+        </button>
+        <button type="button" class="action-btn" (click)="onOpenReadingPlans()" title="Reading Plans">
+          <span class="action-icon">📖</span>
+          <span class="action-text">Plans</span>
+        </button>
+      </div>
+      <div class="quick-actions quick-actions-row2">
+        <button type="button" class="action-btn" (click)="exportData()" title="Export Data">
+          <span class="action-icon">↓</span>
+          <span class="action-text">Export</span>
+        </button>
+        <button type="button" class="action-btn" (click)="triggerImport()" title="Import Data">
+          <span class="action-icon">↑</span>
+          <span class="action-text">Import</span>
+        </button>
+        <input
+          #importInput
+          type="file"
+          accept=".json"
+          (change)="importData($event)"
+          class="hidden-input"
+          title="Import data file"
+          aria-label="Import data file"
+        />
+      </div>
+    </div>
+
+    <!-- Theme Section -->
+    <div class="settings-section">
+      <span class="section-label">Theme</span>
+      <div class="theme-options">
+        <button
+          type="button"
+          class="theme-option"
+          [class.active]="!isDarkMode"
+          (click)="setLightMode()"
+          title="Lumos - Light Mode"
+        >
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span class="option-label">Lumos</span>
+        </button>
+        <button
+          type="button"
+          class="theme-option"
+          [class.active]="isDarkMode"
+          (click)="setDarkMode()"
+          title="Nox - Dark Mode"
+        >
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="option-label">Nox</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Font Size Section -->
+    <div class="settings-section">
+      <span class="section-label">Font Size</span>
+      <div class="font-size-controls">
+        <button
+          type="button"
+          class="font-btn"
+          (click)="decreaseFontSize()"
+          [disabled]="fontSize <= 70"
+          title="Decrease font size"
+          aria-label="Decrease font size"
+        >
+          A-
+        </button>
+        <div class="font-size-display">
+          <span class="font-value">{{ fontSize }}%</span>
+          <input
+            type="range"
+            class="font-slider"
+            min="70"
+            max="150"
+            step="10"
+            [value]="fontSize"
+            (input)="onFontSizeChange($event)"
+            aria-label="Font size slider"
+            title="Adjust font size"
+          />
+        </div>
+        <button
+          type="button"
+          class="font-btn"
+          (click)="increaseFontSize()"
+          [disabled]="fontSize >= 150"
+          title="Increase font size"
+          aria-label="Increase font size"
+        >
+          A+
+        </button>
+      </div>
+      @if (fontSize !== 100) {
+        <button
+          type="button"
+          class="reset-btn"
+          (click)="resetFontSize()"
+          aria-label="Reset font size to default"
+        >
+          Reset to default
+        </button>
+      }
+    </div>
+
+    <!-- Font Family Section -->
+    <div class="settings-section">
+      <span class="section-label">Font Style</span>
+      <div class="font-family-options">
+        <button
+          type="button"
+          class="font-option"
+          [class.active]="fontFamily === 'serif'"
+          (click)="setFontFamily('serif')"
+          title="Classic serif font"
+          aria-label="Use serif font"
+        >
+          <span class="font-preview serif">Aa</span>
+          <span class="option-label">Serif</span>
+        </button>
+        <button
+          type="button"
+          class="font-option"
+          [class.active]="fontFamily === 'sans-serif'"
+          (click)="setFontFamily('sans-serif')"
+          title="Modern sans-serif font"
+          aria-label="Use sans-serif font"
+        >
+          <span class="font-preview sans">Aa</span>
+          <span class="option-label">Sans</span>
+        </button>
+        <button
+          type="button"
+          class="font-option"
+          [class.active]="fontFamily === 'dyslexia'"
+          (click)="setFontFamily('dyslexia')"
+          title="Dyslexia-friendly font"
+          aria-label="Use dyslexia-friendly font"
+        >
+          <span class="font-preview dyslexia">Aa</span>
+          <span class="option-label">Easy Read</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Line Spacing Section -->
+    <div class="settings-section">
+      <span class="section-label">Line Spacing</span>
+      <div class="spacing-options">
+        <button
+          type="button"
+          class="spacing-option"
+          [class.active]="lineSpacing === 'normal'"
+          (click)="setLineSpacing('normal')"
+          title="Normal line spacing"
+          aria-label="Normal line spacing"
+        >
+          <span class="spacing-icon">≡</span>
+          <span class="option-label">Normal</span>
+        </button>
+        <button
+          type="button"
+          class="spacing-option"
+          [class.active]="lineSpacing === 'relaxed'"
+          (click)="setLineSpacing('relaxed')"
+          title="Relaxed line spacing"
+          aria-label="Relaxed line spacing"
+        >
+          <span class="spacing-icon relaxed">≡</span>
+          <span class="option-label">Relaxed</span>
+        </button>
+        <button
+          type="button"
+          class="spacing-option"
+          [class.active]="lineSpacing === 'loose'"
+          (click)="setLineSpacing('loose')"
+          title="Loose line spacing"
+          aria-label="Loose line spacing"
+        >
+          <span class="spacing-icon loose">≡</span>
+          <span class="option-label">Loose</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Accessibility Section -->
+    <div class="settings-section">
+      <span class="section-label">Accessibility</span>
+      <div class="accessibility-options">
+        <label class="toggle-option">
+          <input
+            type="checkbox"
+            [checked]="highContrastMode"
+            (change)="toggleHighContrast()"
+            aria-label="Toggle high contrast mode"
+          />
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">High Contrast</span>
+        </label>
+        <label class="toggle-option">
+          <input
+            type="checkbox"
+            [checked]="reduceMotion"
+            (change)="toggleReduceMotion()"
+            aria-label="Toggle reduced motion"
+          />
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Reduce Motion</span>
+        </label>
+        <label class="toggle-option">
+          <input
+            type="checkbox"
+            [checked]="notificationsEnabled"
+            (change)="toggleNotifications()"
+            aria-label="Toggle daily verse notifications"
+          />
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Daily Notifications</span>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
